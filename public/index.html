@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/base.css">
+    <title>Card Pack Manager</title>
+</head>
+<body>
+    
+    <div id="btn">
+        <span id="filesParent">
+            <input type="file" multiple accept="application/json,image/*">
+            Add files
+        </span>
+
+        <span id="addPack">
+            <input type="button">
+            Add pile
+        </span>
+
+        <div id="fileMode">
+            <label>
+                <input type="radio" name="fileMode" value="add" checked>
+                Add
+            </label>
+
+            <label>
+                <input type="radio" name="fileMode" value="replace">
+                Replace
+            </label>
+        </div>
+
+        <div id="moveMode">
+            <label>
+                <input type="radio" name="moveMode" value="top">
+                Top
+            </label>
+
+            <label>
+                <input type="radio" name="moveMode" value="bottom" checked>
+                Bottom
+            </label>
+        </div>
+    </div>
+
+    
+    <div id="pileContainer">
+        <!--
+            <div class="pile">
+                <img />
+                <span><input type="button">Delete pile</span>
+                <span><input type="checkbox">Hide card</span>
+            </div>
+        -->
+    </div>
+
+    <script src="js/base.js"></script>
+</body>
+</html>

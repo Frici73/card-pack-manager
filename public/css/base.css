@@ -1,0 +1,206 @@
+
+:root {
+    --fg: #7bc76e;
+    --bg: rgba(60, 57, 57, 0.65);
+    --border: gray;
+    --pile-border: darkgreen;
+    --header-height: 42px;
+}
+
+/* Alapok */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    margin: 0;
+    padding-top: var(--header-height);
+}
+
+/* Felső vezérlősáv */
+
+#btn {
+    width: 100%;
+    min-height: var(--header-height);
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+#filesParent,
+#addPack,
+#fileMode {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg);
+    border-right: 1px solid var(--border);
+    padding: 6px;
+}
+
+#filesParent,
+#addPack {
+    width: 35%;
+    cursor: pointer;
+}
+
+#fileMode {
+    width: 30%;
+    gap: 8px;
+}
+
+#fileMode label {
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Gombok és interaktív elemek */
+
+#btn span {
+    text-align: center;
+}
+
+#btn input[type="file"],
+#btn input[type="button"] {
+    display: none;
+}
+
+#btn label,
+#btn span {
+    color: var(--fg);
+}
+
+#btn span:hover,
+#fileMode label:hover {
+    background-color: rgba(123, 199, 110, 0.12);
+}
+
+/* Pile-ok */
+
+#pileContainer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px;
+}
+
+.pile {
+    flex: 0 1 300px;
+    min-width: 0;
+    width: 300px;
+    border: 1px solid var(--pile-border);
+    height: fit-content;
+}
+
+.pile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 2px;
+    cursor: grab;
+    object-fit: contain;
+}
+
+.pile img:active {
+    cursor: grabbing;
+}
+
+.pile span {
+    display: block;
+    width: 100%;
+    padding: 5px;
+    color: #7bc76e;
+    background-color: var(--bg);
+    cursor: pointer;
+    text-align: center;
+}
+
+.pile.drag-over {
+    border: 2px solid var(--fg);
+}
+
+input[type="button"], input[type="checkbox"] {
+    display: none;
+}
+
+#filesParent,
+#addPack,
+#fileMode,
+#moveMode {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-sizing: border-box;
+    border-right: 1px solid gray;
+}
+
+#fileMode,
+#moveMode {
+    gap: 8px;
+}
+
+#fileMode label,
+#moveMode label {
+    cursor: pointer;
+    white-space: nowrap;
+}
+/* Közepes kijelzők */
+
+@media (max-width: 900px) {
+    .pile {
+        flex-basis: 250px;
+        width: 250px;
+    }
+
+    #pileContainer {
+        gap: 6px;
+    }
+}
+
+/* Mobil */
+
+@media (max-width: 600px) {
+    #btn {
+        min-height: 48px;
+    }
+
+    #filesParent,
+    #addPack,
+    #fileMode,
+    #moveMode {
+        font-size: 11px;
+        padding: 4px 2px;
+    }
+
+    #fileMode,
+    #moveMode {
+        gap: 3px;
+    }
+}
+
+/* Nagyon keskeny mobilok */
+
+@media (max-width: 360px) {
+    #filesParent,
+    #addPack,
+    #fileMode {
+        font-size: 11px;
+    }
+
+    #fileMode {
+        gap: 3px;
+    }
+}
